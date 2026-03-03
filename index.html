@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Presence | Your Name</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --accent: #ffffff;
+            --secondary: #1a1a1a;
+            --text-muted: #a1a1a1;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            color: var(--accent);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 10%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        .logo { font-weight: 900; letter-spacing: -1px; font-size: 1.5rem; }
+        .nav-links a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--text-muted); }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to bottom, #fff 40%, #444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            background: white;
+            color: black;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        .cta-btn:hover { transform: scale(1.05); }
+
+        /* Social Proof / Logos */
+        .logos {
+            padding: 4rem 10%;
+            display: flex;
+            justify-content: space-around;
+            filter: grayscale(1) opacity(0.5);
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        /* Bento Grid Section */
+        .features {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 20px;
+        }
+        .card {
+            background: var(--glass);
+            padding: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .card:hover { background: rgba(255,255,255,0.1); }
+        .card.wide { grid-column: span 2; }
+        .card h3 { margin-bottom: 1rem; font-size: 1.5rem; }
+        .card p { color: var(--text-muted); }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            padding: 5rem 10%;
+            text-align: center;
+            border-top: 1px solid var(--secondary);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .features { grid-template-columns: 1fr; }
+            .card.wide { grid-column: span 1; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">YOUR NAME.</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#ventures">Ventures</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1 class="reveal">Building the Future <br> of Industry.</h1>
+        <p class="tagline reveal">CEO at [Company Name]. Investor, Advisor, and Speaker. Helping visionary founders scale to 9-figures.</p>
+        <a href="#contact" class="cta-btn reveal">Work with me</a>
+    </header>
+
+    <div class="logos reveal">
+        <span>AS SEEN ON:</span>
+        <strong>FORBES</strong>
+        <strong>TECHCRUNCH</strong>
+        <strong>WIRED</strong>
+        <strong>THE VERGE</strong>
+    </div>
+
+    <section class="features" id="ventures">
+        <div class="card wide reveal">
+            <h3>Venture Capital</h3>
+            <p>Investing in seed-stage AI and Green-Tech startups. We don't just provide capital; we provide the roadmap to global scaling.</p>
+        </div>
+        <div class="card reveal">
+            <h3>Advisory</h3>
+            <p>Strategic consulting for Fortune 500 boards on digital transformation.</p>
+        </div>
+        <div class="card reveal">
+            <h3>Keynote Speaking</h3>
+            <p>Sharing insights on the future of work and ethical AI at global conferences.</p>
+        </div>
+        <div class="card wide reveal">
+            <h3>Philanthropy</h3>
+            <p>Committed to bridging the digital divide by providing tech education in emerging markets.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 YOUR NAME. All Rights Reserved. Built for Excellence.</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+  </html>
+  
